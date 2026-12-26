@@ -132,8 +132,8 @@ def check_bar_quality(
     flags: list[str] = []
     suspect_hl = False
     if _is_present(high) and _is_present(low) and _is_present(close):
-        max_oc = max((v for v in (open_, close) if _is_present(v)), default=None)
-        min_oc = min((v for v in (open_, close) if _is_present(v)), default=None)
+        max_oc = max((v for v in (open_, close) if _is_present(v)), default=None)  # ty: ignore[invalid-argument-type]  # untyped bar values; keep runtime comparison semantics
+        min_oc = min((v for v in (open_, close) if _is_present(v)), default=None)  # ty: ignore[invalid-argument-type]  # untyped bar values; keep runtime comparison semantics
         if (
             max_oc is not None
             and isinstance(high, int | float)

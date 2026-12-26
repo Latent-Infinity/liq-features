@@ -57,7 +57,9 @@ assert target.is_path_dependent is False
 
 labels = derive_gap_jump_labels(
     {"overnight_gap_var": 0.006, "intraday_range_var": 0.003, "jump_var": 0.001, "total_var": 0.01},
-    threshold_gap=0.60, threshold_range=0.40, threshold_jump=0.10,
+    threshold_gap=0.60,
+    threshold_range=0.40,
+    threshold_jump=0.10,
 )
 assert GAP_DOMINATED_VOL in labels
 ```
@@ -98,18 +100,20 @@ Example:
 import polars as pl
 from datetime import datetime, timezone
 
-ohlcv_data = pl.DataFrame({
-    "ts": [
-        datetime(2024, 1, 15, 10, 0, tzinfo=timezone.utc),
-        datetime(2024, 1, 15, 10, 1, tzinfo=timezone.utc),
-        datetime(2024, 1, 15, 10, 2, tzinfo=timezone.utc),
-    ],
-    "open": [100.0, 102.0, 101.0],
-    "high": [103.0, 104.0, 103.0],
-    "low": [99.0, 101.0, 100.0],
-    "close": [102.0, 101.0, 102.5],
-    "volume": [1000.0, 1500.0, 1200.0],
-})
+ohlcv_data = pl.DataFrame(
+    {
+        "ts": [
+            datetime(2024, 1, 15, 10, 0, tzinfo=timezone.utc),
+            datetime(2024, 1, 15, 10, 1, tzinfo=timezone.utc),
+            datetime(2024, 1, 15, 10, 2, tzinfo=timezone.utc),
+        ],
+        "open": [100.0, 102.0, 101.0],
+        "high": [103.0, 104.0, 103.0],
+        "low": [99.0, 101.0, 100.0],
+        "close": [102.0, 101.0, 102.5],
+        "volume": [1000.0, 1500.0, 1200.0],
+    }
+)
 ```
 
 ## Quick Start
@@ -213,9 +217,7 @@ hourly = agg.aggregate(minute_bars)
 hourly = aggregate_to_timeframe(minute_bars, "1m", "1h")
 
 # Include incomplete final bar (default is False for backtesting)
-hourly_all = aggregate_to_timeframe(
-    minute_bars, "1m", "1h", include_incomplete=True
-)
+hourly_all = aggregate_to_timeframe(minute_bars, "1m", "1h", include_incomplete=True)
 ```
 
 Supported timeframes: `1m`, `5m`, `15m`, `30m`, `1h`, `4h`, `1d`, `1w`
@@ -303,16 +305,16 @@ from liq.features.feature_set import FeatureDefinition, FeatureSet
 from liq.features.store import FeatureStore
 from liq.store.parquet import ParquetStore
 
-df = pl.DataFrame({
-    "timestamp": [...],
-    "open": [...], "high": [...], "low": [...], "close": [...]
-})
+df = pl.DataFrame({"timestamp": [...], "open": [...], "high": [...], "low": [...], "close": [...]})
+
 
 def mid(df_: pl.DataFrame, _: str) -> pl.DataFrame:
     return df_.select("timestamp", ((pl.col("high") + pl.col("low")) / 2).alias("value"))
 
+
 def mid_plus_one(df_: pl.DataFrame, _: str) -> pl.DataFrame:
     return df_.select("timestamp", (pl.col("mid") + 1).alias("value"))
+
 
 fs_def = FeatureSet(
     name="example",

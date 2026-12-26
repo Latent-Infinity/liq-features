@@ -31,10 +31,18 @@ See research plan `[PHASE0_CONTRACT]` for the canonical-scalar choice
 
 ```python
 from liq.features.volatility import (
-    VolEstimatorSpec, VolCalendarPolicy, TimingPolicy, VolQualityPolicy,
-    RVSpec, VolEstimate, VolComponent,
-    VolFeatureError, VolSpecError, VolDataQualityError,
-    VolPITViolationError, VolUnavailableError,
+    VolEstimatorSpec,
+    VolCalendarPolicy,
+    TimingPolicy,
+    VolQualityPolicy,
+    RVSpec,
+    VolEstimate,
+    VolComponent,
+    VolFeatureError,
+    VolSpecError,
+    VolDataQualityError,
+    VolPITViolationError,
+    VolUnavailableError,
     estimate_variance,
 )
 ```
